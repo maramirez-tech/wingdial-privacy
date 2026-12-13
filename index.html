@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingdial: crosswind, density altitude and METAR for pilots</title>
+<meta name="description" content="Flight calculator app for student pilots: crosswind, density altitude, METAR and TAF, navigation, weight and balance, all drawn to scale. For Android.">
+<meta name="theme-color" content="#0a1020">
+<link rel="canonical" href="https://maramirez-tech.github.io/wingdial-privacy/">
+<link rel="alternate" hreflang="en" href="https://maramirez-tech.github.io/wingdial-privacy/">
+<link rel="alternate" hreflang="es" href="https://maramirez-tech.github.io/wingdial-privacy/es/">
+<link rel="alternate" hreflang="x-default" href="https://maramirez-tech.github.io/wingdial-privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wingdial">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://maramirez-tech.github.io/wingdial-privacy/">
+<meta property="og:title" content="Wingdial: crosswind, density altitude and METAR for pilots">
+<meta property="og:description" content="Flight calculator app for student pilots: crosswind, density altitude, METAR and TAF, navigation, weight and balance, all drawn to scale. For Android.">
+<meta property="og:image" content="https://maramirez-tech.github.io/wingdial-privacy/img/share-en.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Flight calculations you can see">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/Barlow-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Wingdial","url":"https://maramirez-tech.github.io/wingdial-privacy/","description":"Flight calculator app for student pilots: crosswind, density altitude, METAR and TAF, navigation, weight and balance, all drawn to scale. For Android.","image":"https://maramirez-tech.github.io/wingdial-privacy/img/share-en.jpg","operatingSystem":"Android","applicationCategory":"EducationalApplication","inLanguage":"en","author":{"@type":"Organization","name":"Maramsoft"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+</head>
+<body>
+<div class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <header class="top">
+    <img src="img/icon.png" alt="" width="40" height="40">
+    <b>Wingdial</b>
+    <a href="privacy/">Privacy</a>
+    <a href="es/" lang="es" hreflang="es">Español</a>
+  </header>
+  <div class="wrap">
+    <div>
+      <h1>Flight calculations you can see</h1>
+      <p class="lead">Wingdial is a flight calculator for Android that draws every result: wind on the runway, weight inside the envelope, your route on the globe. Made for PPL, CPL and ATPL students and general aviation pilots.</p>
+      <p class="soon">Coming soon to Google Play</p>
+    </div>
+    <div class="tool" data-head="Headwind" data-tail="Tailwind" data-cross="Crosswind" data-left="Cross from left" data-right="Cross from right">
+      <svg class="rose" id="rose" viewBox="-185 -185 370 370" aria-hidden="true">
+        <defs>
+          <marker id="mW" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+          <marker id="mH" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8cf03b"/></marker>
+          <marker id="mT" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd23b"/></marker>
+          <marker id="mX" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a5c"/></marker>
+        </defs>
+        <circle r="180" fill="#0a102066"/>
+        <circle r="165" fill="none" stroke="#ffffff99" stroke-width="1.5"/>
+        <circle r="160" fill="none" stroke="#ffffff99" stroke-width="9" stroke-dasharray="1.2 26.725" stroke-dashoffset=".6"/>
+        <text y="-141">N</text><text x="141">E</text><text y="141">S</text><text x="-141">W</text>
+        <g transform="rotate(-40)">
+          <rect x="-17" y="-104" width="34" height="208" rx="4" fill="#12171f" stroke="#ffffff59"/>
+          <path d="M0 -70V72" stroke="#fff" stroke-width="2.5" stroke-dasharray="12 10"/>
+          <path d="M-10.5 -98v13M-3.5 -98v13M3.5 -98v13M10.5 -98v13M-10.5 98v-13M-3.5 98v-13M3.5 98v-13M10.5 98v-13" stroke="#fff" stroke-width="3"/>
+        </g>
+        <text x="-76" y="-91">14</text><text x="76" y="91">32</text>
+        <g fill="none" stroke-width="5" stroke-linecap="round">
+          <path id="aHead" stroke="#8cf03b" marker-end="url(#mH)"/>
+          <path id="aCross" stroke="#ff9a5c" marker-end="url(#mX)"/>
+          <path id="aWind" stroke="#fff" marker-end="url(#mW)"/>
+        </g>
+      </svg>
+      <dl class="read" aria-live="polite">
+        <div><dt>Wind</dt><dd id="windOut">350°/12</dd></div>
+        <div><dt id="headName">Headwind</dt><dd><span id="headOut">10</span> <small>kt</small></dd></div>
+        <div><dt id="crossName">Cross from right</dt><dd><span id="crossOut">6</span> <small>kt</small></dd></div>
+      </dl>
+      <div class="ctl">
+        <label>From <output id="dirOut" for="dir">350°</output><input id="dir" type="range" min="0" max="350" step="10" value="350"></label>
+        <label>Speed <output id="spdOut" for="spd">12 kt</output><input id="spd" type="range" min="0" max="40" value="12"></label>
+      </div>
+      <p class="hint">Turn the wind around runway 32 and watch the components change.</p>
+    </div>
+  </div>
+</div>
+<main>
+<section class="screens">
+  <div class="wrap"><h2>Every tool is a picture</h2><p class="intro">These are real screens from the app, with sample data.</p></div>
+  <div class="strip" tabindex="0" role="region" aria-label="Every tool is a picture">
+    <figure><img src="img/1-home.jpg" width="618" height="1200" alt="Wingdial home screen with the METAR, wind rose and runways of Madrid-Barajas" loading="lazy" decoding="async"><figcaption>Your home aerodrome at a glance</figcaption></figure>
+    <figure><img src="img/2-density-altitude.jpg" width="618" height="1200" alt="Density altitude calculator showing 4,736 ft on a colour scale" loading="lazy" decoding="async"><figcaption>What heat does to density altitude</figcaption></figure>
+    <figure><img src="img/4-metar.jpg" width="618" height="1200" alt="Decoded METAR with flight category, wind rose, visibility and clouds" loading="lazy" decoding="async"><figcaption>METAR and TAF, decoded</figcaption></figure>
+    <figure><img src="img/5-radar.jpg" width="618" height="1200" alt="Weather radar and SIGMET map of western Europe" loading="lazy" decoding="async"><figcaption>Radar and SIGMET on the map</figcaption></figure>
+    <figure><img src="img/6-great-circle.jpg" width="618" height="1200" alt="Great circle and rhumb line route on a globe" loading="lazy" decoding="async"><figcaption>Great circle and rhumb line</figcaption></figure>
+    <figure><img src="img/7-weight-balance.jpg" width="618" height="1200" alt="Weight and balance chart with the centre of gravity envelope" loading="lazy" decoding="async"><figcaption>Weight and balance with your own POH figures</figcaption></figure>
+    <figure><img src="img/8-flight-computer.jpg" width="618" height="1200" alt="Circular flight computer with guided practice" loading="lazy" decoding="async"><figcaption>A circular flight computer, with guided practice</figcaption></figure>
+  </div>
+</section>
+<section class="plans"><div class="wrap">
+  <h2>Use the basics for free. Open the rest once.</h2>
+  <div class="cols">
+    <div><h3>Free</h3><p>Yours without paying or signing up.</p><ul>
+      <li>Density altitude and pressure altitude</li><li>Headwind and crosswind on the runway</li><li>Unit converters</li><li>Great circle and rhumb line</li><li>Decoded METAR of your home aerodrome</li><li>Circular flight computer, with time, speed, distance and fuel exercises</li><li>Glossary with more than 100 terms</li>
+    </ul></div>
+    <div><h3>Wingdial Pro</h3><p>One purchase of €9.99 in Google Play. No subscription. The price may vary by country.</p><ul>
+      <li>Wind triangle, TAS and Mach, turns, climb and descent, time and fuel, ISA</li><li>Routes with a navlog, PNR and ETP, 1 in 60, sunrise and sunset</li><li>METAR and TAF for any reporting aerodrome, radar for Europe and the contiguous US, SIGMET and AIRMET</li><li>Weight and balance, take-off and landing, fuel plan and climb, from your own POH tables</li><li>VOR and ADF trainer, eight exercise topics, METAR and TAF practice, progress</li><li>Share an aircraft profile by QR code, message or file</li>
+    </ul></div>
+  </div>
+</div></section>
+<section><div class="wrap facts">
+  <div><h2>See the maths</h2><p>Each tool explains its formula, units, assumptions and source. Exact results are kept apart from rules of thumb.</p></div>
+  <div><h2>Works offline</h2><p>Calculations run on your phone without a connection. Weather needs one, and always shows its UTC time and age.</p></div>
+  <div><h2>No account, no ads</h2><p>Your aircraft, home aerodrome and progress stay on your device. Aircraft leave it only when you share them.</p></div>
+</div></section>
+<section class="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div>
+    <details open><summary>Is Wingdial free?</summary><p>The basic tools are free, with no sign-up and no ads. Wingdial Pro opens the rest with one purchase of €9.99 in Google Play. It is not a subscription.</p></details>
+    <details><summary>If I change phones, do I have to buy Pro again?</summary><p>No. Pro is linked to your Google account. Install Wingdial with the same account and tap “Restore purchase”.</p></details>
+    <details><summary>Can I use it on a real flight?</summary><p>No. Wingdial is for learning only. For a flight, use the aircraft flight manual, official publications, official weather briefings and certified equipment.</p></details>
+    <details><summary>Does it work without internet?</summary><p>Yes, the calculations do. METAR, TAF, radar and SIGMET need a connection.</p></details>
+    <details><summary>Which aircraft does it include?</summary><p>None. You copy the figures from your own POH once and Wingdial keeps them on your phone. With Pro you can share that profile with another pilot, who must check it against their own aircraft.</p></details>
+    <details><summary>How is crosswind calculated?</summary><p>Crosswind is the wind speed multiplied by the sine of the angle between the wind and the runway. Headwind uses the cosine. With 20 kt at 30° to the runway you get 10 kt of crosswind and 17 kt of headwind.</p></details>
+    <details><summary>Where does the weather come from?</summary><p>METAR, TAF, SIGMET and AIRMET come from the NOAA Aviation Weather Center. Radar comes from EUMETNET OPERA in Europe and from NOAA in the US. The app always shows the UTC time and age of the data.</p></details>
+    <details><summary>Which phones does it work on?</summary><p>Android phones and tablets with Android 7.0 or later. The app is in English. There is no iPhone version for now.</p></details>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p>Wingdial is for education only. It is not for operational use and does not replace the aircraft flight manual (AFM/POH), official aeronautical publications, official weather briefings or certified equipment.</p>
+  <p>Weather data: NOAA/NWS Aviation Weather Center, NOAA/NWS radar and EUMETNET OPERA (CC BY 4.0). Wingdial is not affiliated with or endorsed by these organisations. Google Play is a trademark of Google LLC.</p>
+  <div class="links"><a href="privacy/">Privacy policy</a><span>Maramsoft, 2026</span></div>
+</div></footer>
+<script src="wind.js" defer></script>
+</body>
+</html>
