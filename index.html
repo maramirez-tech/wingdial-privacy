@@ -82,7 +82,9 @@
 </div>
 <main>
 <section class="screens">
-  <div class="wrap"><h2>Every tool is a picture</h2><p class="intro">These are real screens from the app, with sample data.</p></div>
+  <div class="wrap head"><div><h2>Every tool is a picture</h2><p class="intro">These are real screens from the app, with sample data.</p></div>
+    <div class="arrows" hidden><button id="prev" type="button" aria-label="Previous screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7l7 7"/></svg></button><button id="next" type="button" aria-label="More screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg></button></div>
+  </div>
   <div class="strip" tabindex="0" role="region" aria-label="Every tool is a picture">
     <figure><img src="img/1-home.jpg" width="618" height="1200" alt="Wingdial home screen with the METAR, wind rose and runways of Madrid-Barajas" loading="lazy" decoding="async"><figcaption>Your home aerodrome at a glance</figcaption></figure>
     <figure><img src="img/2-density-altitude.jpg" width="618" height="1200" alt="Density altitude calculator showing 4,736 ft on a colour scale" loading="lazy" decoding="async"><figcaption>What heat does to density altitude</figcaption></figure>
@@ -179,5 +181,6 @@
 </div></footer>
 <script src="wind.js" defer></script>
 <script src="radio.js" defer></script>
+<script src="strip.js" defer></script>
 </body>
 </html>

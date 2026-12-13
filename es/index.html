@@ -82,7 +82,9 @@
 </div>
 <main>
 <section class="screens">
-  <div class="wrap"><h2>Cada herramienta es un dibujo</h2><p class="intro">Son pantallas reales de la app, con datos de ejemplo.</p></div>
+  <div class="wrap head"><div><h2>Cada herramienta es un dibujo</h2><p class="intro">Son pantallas reales de la app, con datos de ejemplo.</p></div>
+    <div class="arrows" hidden><button id="prev" type="button" aria-label="Pantallas anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7l7 7"/></svg></button><button id="next" type="button" aria-label="Más pantallas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7l-7 7"/></svg></button></div>
+  </div>
   <div class="strip" tabindex="0" role="region" aria-label="Cada herramienta es un dibujo">
     <figure><img src="../img/1-home.jpg" width="618" height="1200" alt="Pantalla de inicio de Wingdial con el METAR, la rosa del viento y las pistas de Madrid-Barajas" loading="lazy" decoding="async"><figcaption>Tu aeródromo base de un vistazo</figcaption></figure>
     <figure><img src="../img/2-density-altitude.jpg" width="618" height="1200" alt="Calculadora de altitud de densidad con 4.736 ft en una escala de color" loading="lazy" decoding="async"><figcaption>Qué hace el calor con la altitud de densidad</figcaption></figure>
@@ -179,5 +181,6 @@
 </div></footer>
 <script src="../wind.js" defer></script>
 <script src="../radio.js" defer></script>
+<script src="../strip.js" defer></script>
 </body>
 </html>
