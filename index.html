@@ -94,6 +94,54 @@
     <figure><img src="img/8-flight-computer.jpg" width="618" height="1200" alt="Circular flight computer solving 120 kt for 45 min: 90 NM under the cursor, with the answer panel" loading="lazy" decoding="async"><figcaption>A circular flight computer, with guided practice</figcaption></figure>
   </div>
 </section>
+<section class="radio" data-fly="Fly" data-pause="Pause" data-again="Fly again" data-pinned="The needle is pinned. Hold 030° towards the line." data-alive="The needle is moving. Get ready to turn." data-turn="Turn right to 090°." data-on="Needle centred, flag TO. Hold 090° to the VOR." data-over="Over the VOR the flag shows OFF for a moment." data-out="The flag now shows FROM. Watch the ADF needle as the NDB goes by." data-end="Past the NDB, its needle points behind you."><div class="wrap">
+  <div>
+    <h2>Press Fly and watch the needles</h2>
+    <p class="intro">The aircraft intercepts radial 270 inbound to a VOR, passes over it and flies away. The instruments read its position at every moment, as they do in the app.</p>
+    <p class="intro">In Wingdial Pro you are the one who flies it, with guided exercises for VOR and NDB.</p>
+  </div>
+  <div class="flight">
+    <svg id="chart" viewBox="-175 -92 370 180" role="img" aria-label="Chart with an aircraft southwest of a VOR, the radial to intercept and an NDB to the east">
+      <path d="M-150 -92V88M-100 -92V88M-50 -92V88M0 -92V88M50 -92V88M100 -92V88M150 -92V88M-175 -50H195M-175 0H195M-175 50H195" stroke="#ffffff1f"/>
+      <g id="vorRose" stroke="#ffffff99"><circle r="70" fill="none" stroke="#ffffff66"/></g>
+      <path d="M0 -81l-4.5 10h9z" fill="#ffffffcc"/>
+      <text y="-54">360</text><text x="52" y="-9">090</text><text y="54">180</text><text x="-52" y="-9">270</text>
+      <path d="M-175 0H195" stroke="#4fe3ff8c" stroke-width="1.5"/>
+      <path d="M-175 0H-9" stroke="#ff9a3c" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/>
+      <path d="M-143 -6l7 6l-7 6M-98 -6l7 6l-7 6M-38 -6l7 6l-7 6" fill="none" stroke="#ff9a3c" stroke-width="2.5" stroke-linecap="round"/>
+      <line id="toNdb" x2="140" y2="-40" stroke="#ffd23b99" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M0 -8L6.9 -4V4L0 8L-6.9 4V-4z" fill="#05070c" stroke="#4fe3ff" stroke-width="2"/><circle r="1.8" fill="#4fe3ff"/>
+      <text y="21" style="fill:#4fe3ff">VOR</text>
+      <g fill="none" stroke="#ffd23b"><circle cx="140" cy="-40" r="4.5" stroke-width="2" stroke-dasharray="1.8 1.8"/><circle cx="140" cy="-40" r="8.5" stroke-width="2" stroke-dasharray="1.8 1.8"/></g><circle cx="140" cy="-40" r="2" fill="#ffd23b"/>
+      <text x="140" y="-58" style="fill:#ffd23b">NDB</text>
+      <polyline id="trail" fill="none" stroke="#ffffffb3" stroke-width="2" stroke-dasharray="0 4" stroke-linecap="round"/>
+      <path id="plane" d="M0 -12Q1.4 -10 1.4 -4.2L12 -.6V1.4L1.4 .3L1.1 7.4L4.8 9.6V11L0 10.2L-4.8 11V9.6L-1.1 7.4L-1.4 .3L-12 1.4V-.6L-1.4 -4.2Q-1.4 -10 0 -12z" fill="#fff"/>
+    </svg>
+    <div class="go"><button id="fly" type="button" data-icon="play">Fly</button><p id="say" role="status">The needle is pinned. Hold 030° towards the line.</p></div>
+    <div class="dials">
+      <figure><svg viewBox="-56 -60 112 114" aria-hidden="true">
+        <circle r="50" fill="#0000004d" stroke="#ffffff99"/><g id="cdiCard" stroke="#fff" transform="rotate(-90)"></g>
+        <path d="M0 -50l-4 -8h8z" fill="#ff7a2f"/>
+        <g fill="#ffffffe6"><circle cx="-26" r="1.1"/><circle cx="-20.8" r="1.1"/><circle cx="-15.6" r="1.1"/><circle cx="-10.4" r="1.1"/><circle cx="-5.2" r="1.1"/><circle cx="5.2" r="1.1"/><circle cx="10.4" r="1.1"/><circle cx="15.6" r="1.1"/><circle cx="20.8" r="1.1"/><circle cx="26" r="1.1"/></g><circle r="3" fill="none" stroke="#ffffffe6"/>
+        <path id="cdiNeedle" d="M0 -25V25" stroke="#ffd23b" stroke-width="2.4" stroke-linecap="round"/>
+        <g id="to"><path d="M16 -18l5 8h-10z" fill="#fff"/><text x="16" y="-5">TO</text></g>
+        <g id="fr"><path d="M16 -7l5 -8h-10z" fill="#fff"/><text x="16" y="-20">FROM</text></g>
+        <g id="offFlag"><rect x="7" y="-17" width="18" height="9" rx="2" fill="#ff2f6d"/><text x="16" y="-12.3">OFF</text></g>
+      </svg><figcaption>VOR, OBS 090°</figcaption></figure>
+      <figure><svg viewBox="-56 -60 112 114" aria-hidden="true">
+        <circle r="50" fill="#0000004d" stroke="#ffffff99"/><g id="rmiCard" stroke="#fff"></g>
+        <path d="M0 -50l-4 -8h8z" fill="#ff7a2f"/>
+        <g id="rmiNeedle" stroke="#ffd23b" fill="none" stroke-width="2"><path d="M0 22V-24"/><path d="M0 -32l-4 9h8z" fill="#ffd23b" stroke="none"/><path d="M-1.8 22V32M1.8 22V32" stroke-width="1.3"/></g>
+        <path d="M0 -7Q.8 -6 .8 -2.5L7 -.4V.8L.8 .2L.6 4.3L2.8 5.6V6.4L0 6L-2.8 6.4V5.6L-.6 4.3L-.8 .2L-7 .8V-.4L-.8 -2.5Q-.8 -6 0 -7z" fill="#fff"/>
+      </svg><figcaption>ADF (RMI), needle to the NDB</figcaption></figure>
+    </div>
+    <dl class="read">
+      <div><dt>Heading</dt><dd id="rHdg">030°</dd></div>
+      <div><dt>Radial</dt><dd id="rRad">240</dd></div>
+      <div><dt>To the VOR</dt><dd><span id="rDme">12.0</span> <small>NM</small></dd></div>
+    </dl>
+  </div>
+</div></section>
 <section class="plans"><div class="wrap">
   <h2>Use the basics for free. Open the rest once.</h2>
   <div class="cols">
@@ -130,5 +178,6 @@
   <div class="links"><a href="privacy/">Privacy policy</a><span>Maramsoft, 2026</span></div>
 </div></footer>
 <script src="wind.js" defer></script>
+<script src="radio.js" defer></script>
 </body>
 </html>
