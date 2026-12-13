@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maramirez-tech.github.io/wingdial-privacy/sitemap.xml
+Sitemap: https://wingdial.maramsoft.es/sitemap.xml
