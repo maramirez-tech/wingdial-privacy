@@ -117,3 +117,6 @@ footer .links a{padding:.4rem 0}
 @media(max-width:40rem){.arrows{display:none}}
 @media(max-width:26rem){.go{gap:.9rem}.go button{padding:0 1.1rem}.ctl{gap:1rem;padding:.9rem 1rem}.top b{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.more{font-weight:600;font-size:1.25rem}
+.more a{display:inline-block;padding:.5rem 0}
+@media(max-width:30rem){.top{gap:.7rem}.top a{padding:.5rem .1rem}}

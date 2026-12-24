@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda de Wingdial: cada función, con ejemplos que se tocan</title>
+<meta name="description" content="Cómo usar cada herramienta de Wingdial: altitud de densidad, viento cruzado, esperas, METAR y TAF, peso y centrado y más. Mueve los controles y mira qué cambia.">
+<meta name="theme-color" content="#0a1020">
+<link rel="canonical" href="https://wingdial.maramsoft.es/es/ayuda/">
+<link rel="alternate" hreflang="en" href="https://wingdial.maramsoft.es/help/">
+<link rel="alternate" hreflang="es" href="https://wingdial.maramsoft.es/es/ayuda/">
+<link rel="alternate" hreflang="x-default" href="https://wingdial.maramsoft.es/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wingdial">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://wingdial.maramsoft.es/es/ayuda/">
+<meta property="og:title" content="Ayuda de Wingdial: cada función, con ejemplos que se tocan">
+<meta property="og:description" content="Cómo usar cada herramienta de Wingdial: altitud de densidad, viento cruzado, esperas, METAR y TAF, peso y centrado y más. Mueve los controles y mira qué cambia.">
+<meta property="og:image" content="https://wingdial.maramsoft.es/img/share-es.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preload" href="../../fonts/Barlow-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../help.css">
+</head>
+<body class="help">
+<header class="top">
+  <a class="brand" href="../"><img src="../../img/icon.png" alt="" width="40" height="40"><b>Wingdial</b></a>
+  <a href="../../privacy/#es">Privacidad</a>
+  <a href="../../help/" lang="en" hreflang="en">English</a>
+</header>
+<main class="guide" data-img="../../img/help/">
+  <div class="index">
+    <h1>Ayuda</h1>
+    <p>Todas las funciones de Wingdial. Mueve los controles y mira qué cambia.</p>
+    <form role="search"><label for="find">Buscar una función</label><input id="find" type="search" autocomplete="off" placeholder="viento, esperas, combustible…"></form>
+    <p class="none" role="status" hidden>No hay ninguna función con ese nombre. Prueba con otra palabra.</p>
+    <nav aria-label="Todas las funciones">
+<section><h2>Empezar</h2><ul>
+<li><a href="#basics" data-find="Cómo se maneja How it works empezar primeros pasos deslizador lapiz sigma exacto panel">Cómo se maneja</a></li>
+<li><a href="#home" data-find="Pantalla de inicio Home screen metar casa aerodromo base pistas viento categoria vfr ifr mi aeropuerto">Pantalla de inicio</a></li>
+<li><a href="#quick-tools" data-find="Accesos rápidos Quick tools quick tools favoritos personalizar ordenar editar">Accesos rápidos</a></li>
+<li><a href="#night-mode" data-find="Modo noche Night mode oscuro dark luna brillo noche">Modo noche</a></li>
+</ul></section>
+<section><h2>Cálculo</h2><ul>
+<li><a href="#density-altitude" data-find="Altitud de densidad Density Altitude da calor temperatura rendimiento density">Altitud de densidad</a></li>
+<li><a href="#pressure-altitude" data-find="Altitud de presión Pressure Altitude pa qnh altimetro 1013 presion">Altitud de presión</a></li>
+<li><a href="#wind-components" data-find="Viento en pista Wind Components crosswind cruzado cara cola rachas pista xw">Viento en pista</a></li>
+<li><a href="#wind-triangle" data-find="Triángulo de viento Wind Triangle wca deriva gs rumbo correccion e6b">Triángulo de viento</a></li>
+<li><a href="#heading" data-find="Rumbo y derrota Heading &amp; track magnetico verdadero brujula declinacion desvio variacion compass">Rumbo y derrota</a></li>
+<li><a href="#isa" data-find="Atmósfera estándar (ISA) ISA Atmosphere temperatura estandar desviacion densidad presion">Atmósfera estándar (ISA)</a></li>
+<li><a href="#airspeed" data-find="TAS, EAS y Mach TAS, EAS &amp; Mach cas ias anemometro velocidad verdadera mach">TAS, EAS y Mach</a></li>
+<li><a href="#time-fuel" data-find="Tiempo y combustible Time &amp; Fuel autonomia alcance reserva litros galones ete">Tiempo y combustible</a></li>
+<li><a href="#climb-descent" data-find="Ascenso y descenso Climb &amp; Descent tod descenso punto bajada regimen gradiente">Ascenso y descenso</a></li>
+<li><a href="#turn" data-find="Virajes Turn alabeo radio regimen uno factor de carga g">Virajes</a></li>
+<li><a href="#units" data-find="Conversor de unidades Units convertir nudos millas pies metros litros galones kilos libras hpa inhg">Conversor de unidades</a></li>
+</ul></section>
+<section><h2>Navegación</h2><ul>
+<li><a href="#great-circle" data-find="Ortodrómica y loxodrómica Great circle &amp; rhumb line gran circulo rumbo constante coordenadas distancia globo mercator">Ortodrómica y loxodrómica</a></li>
+<li><a href="#route" data-find="Ruta y waypoints Route &amp; waypoints puntos tramos planificar declinacion magnetico">Ruta y waypoints</a></li>
+<li><a href="#navlog" data-find="Navlog Navigation log plan de vuelo tramos combustible reserva hoja">Navlog</a></li>
+<li><a href="#pnr-etp" data-find="PNR y ETP PNR &amp; ETP punto de no retorno igual tiempo autonomia">PNR y ETP</a></li>
+<li><a href="#off-course" data-find="Fuera de ruta e interceptar Off course &amp; intercept 1 en 60 desvio correccion radial interceptacion">Fuera de ruta e interceptar</a></li>
+<li><a href="#holding" data-find="Esperas Holding pattern holding espera entrada directa gota paralela teardrop radial fijo circuito hipodromo">Esperas</a></li>
+<li><a href="#sun" data-find="Orto y ocaso Sunrise &amp; sunset amanecer anochecer crepusculo civil noche sol">Orto y ocaso</a></li>
+</ul></section>
+<section><h2>Meteorología</h2><ul>
+<li><a href="#metar-taf" data-find="METAR y TAF METAR &amp; TAF tiempo viento nubes techo visibilidad prevision decodificar tempo becmg prob">METAR y TAF</a></li>
+<li><a href="#radar" data-find="Radar y SIGMET Radar &amp; SIGMET lluvia tormenta mapa airmet aviso sigmet">Radar y SIGMET</a></li>
+</ul></section>
+<section><h2>Performance</h2><ul>
+<li><a href="#weight-balance" data-find="Peso y centrado Weight &amp; balance cg centro de gravedad envolvente mtow pasajeros equipaje w&amp;b">Peso y centrado</a></li>
+<li><a href="#takeoff-landing" data-find="Despegue y aterrizaje Take-off &amp; landing distancia pista tora toda lda poh manual carrera">Despegue y aterrizaje</a></li>
+<li><a href="#fuel-plan" data-find="Plan de combustible Fuel plan fuel deposito litros alternativo reserva contingencia">Plan de combustible</a></li>
+<li><a href="#climb" data-find="Rendimiento en ascenso Climb performance regimen techo servicio fpm subir">Rendimiento en ascenso</a></li>
+<li><a href="#share-aircraft" data-find="Compartir un avión Share aircraft qr whatsapp importar perfil amigo aeroclub">Compartir un avión</a></li>
+</ul></section>
+<section><h2>Aprender</h2><ul>
+<li><a href="#flight-computer" data-find="Computador de vuelo Flight computer e6b regla calculo disco csx examen jeppesen">Computador de vuelo</a></li>
+<li><a href="#vor-adf" data-find="Simulador de VOR y ADF VOR &amp; ADF trainer radial obs cdi rmi ndb qdm qdr interceptar radionavegacion">Simulador de VOR y ADF</a></li>
+<li><a href="#exercises" data-find="Ejercicios Exercises problemas examen practicar ppl atpl preguntas">Ejercicios</a></li>
+<li><a href="#metar-practice" data-find="Práctica de METAR y TAF METAR &amp; TAF practice test preguntas meteorologia decodificar">Práctica de METAR y TAF</a></li>
+<li><a href="#glossary" data-find="Glosario Glossary siglas abreviaturas diccionario definicion">Glosario</a></li>
+<li><a href="#progress" data-find="Progreso Progress estadisticas racha aciertos calendario">Progreso</a></li>
+</ul></section>
+    </nav>
+  </div>
+  <div class="view">
+<section class="tool-help" id="basics">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Cómo se maneja</h2>
+<p class="where">Gratis.</p>
+<p class="what">Todas las pantallas de Wingdial funcionan igual. Cuando entiendes una, entiendes todas.</p>
+<div class="demo"></div>
+<div class="use alone"><div>
+<h3>Cómo se usa</h3><ol><li>Mueve un deslizador. El resultado, el dibujo y el color del fondo cambian a la vez.</li><li>¿Necesitas un valor exacto? Toca el número que tiene un lápiz y escríbelo.</li><li>Pliega el panel con el asa cuando quieras ver el dibujo entero.</li><li>Toca Σ, arriba a la derecha, para ver la fórmula con tus números, la fuente y sus límites.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Los cálculos funcionan sin conexión. Solo la meteorología necesita internet.</li><li>Wingdial es para aprender. Para volar de verdad mandan el manual del avión y la información oficial.</li></ul>
+</div></div>
+<nav class="turn"><span></span><a href="#home"><small>Siguiente</small>Pantalla de inicio</a></nav>
+</section>
+<section class="tool-help" id="home">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Pantalla de inicio</h2>
+<p class="where">Gratis.</p>
+<p class="what">Eliges tu aeródromo y, al abrir la app, ves qué tiempo hace allí sin tocar nada.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="ceil:800,vis:10" data-say="Con el techo a 800 ft pasa a IFR, aunque la visibilidad sea perfecta. Manda el peor de los dos.">Baja el techo</button><button type="button" aria-pressed="false" data-set="ceil:6000,vis:0.8" data-say="Sin nubes, pero con 800 m de visibilidad: LIFR.">Mete niebla</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Toca el lápiz junto a <b lang="en">My airfield</b> y escribe el código OACI, por ejemplo LEMD.</li><li>Mira el color del fondo: es la categoría del METAR. Verde VFR, azul MVFR, rojo IFR y magenta LIFR.</li><li>La rosa dibuja las pistas con el viento encima y te dice cuál está más de cara.</li><li>La barra de abajo es el día: cuánto falta para el orto, el ocaso o la noche.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Sin conexión enseña el último METAR guardado, siempre con su antigüedad.</li><li>VFR, MVFR, IFR y LIFR son categorías de EE. UU. No sustituyen a los mínimos de tu espacio aéreo.</li></ul>
+</div><figure><img src="../../img/help/home.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Pantalla de inicio"></figure></div>
+<nav class="turn"><a href="#basics"><small>Anterior</small>Cómo se maneja</a><a href="#quick-tools"><small>Siguiente</small>Accesos rápidos</a></nav>
+</section>
+<section class="tool-help" id="quick-tools">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Accesos rápidos</h2>
+<p class="where">Pro</p>
+<p class="what">Hasta 6 herramientas en la pantalla de inicio, las que más usas y en tu orden.</p>
+<div class="demo"></div>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Toca <b lang="en">Edit</b>, encima de las fichas. También vale dejar pulsada una ficha.</li><li>Añade con + y quita con −.</li><li>Arrastra por los puntos de la izquierda para cambiar el orden, y toca <b lang="en">Done</b>.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>En la versión gratuita están fijas: altitud de densidad, altitud de presión y viento en pista.</li></ul>
+</div><figure><img src="../../img/help/quick-tools.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Accesos rápidos"></figure></div>
+<nav class="turn"><a href="#home"><small>Anterior</small>Pantalla de inicio</a><a href="#night-mode"><small>Siguiente</small>Modo noche</a></nav>
+</section>
+<section class="tool-help" id="night-mode">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Modo noche</h2>
+<p class="where">Gratis.</p>
+<p class="what">Los mismos colores, con menos brillo, para no deslumbrarte en cabina o en la cama.</p>
+<div class="demo"></div>
+<div class="use alone"><div>
+<h3>Cómo se usa</h3><ol><li>Toca la luna de la barra de arriba, al lado del reloj UTC.</li><li>Tócala otra vez para volver. Wingdial se acuerda de cómo la dejaste.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El color sigue significando lo mismo: solo baja la intensidad.</li></ul>
+</div></div>
+<nav class="turn"><a href="#quick-tools"><small>Anterior</small>Accesos rápidos</a><a href="#density-altitude"><small>Siguiente</small>Altitud de densidad</a></nav>
+</section>
+<section class="tool-help" id="density-altitude">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Altitud de densidad</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Density Altitude</b>. Gratis.</p>
+<p class="what">Te dice a qué altitud «cree» el avión que está. Con calor y altura el aire pesa menos, y el avión corre más pista y sube peor.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="elev:2000,qnh:1013,oat:38" data-say="A 2.000 ft de elevación, con 38 °C, el avión rinde como si estuviera a más de 5.000.">Madrid en agosto</button><button type="button" aria-pressed="false" data-set="elev:0,qnh:1030,oat:2" data-say="Aire frío y denso: la altitud de densidad queda por debajo del nivel del mar.">Costa en invierno</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la elevación del aeródromo y el QNH del METAR.</li><li>Mueve la temperatura y mira cómo sube el marcador <b lang="en">DA</b> por la escala.</li><li>Compara <b lang="en">DA</b> con <b lang="en">Field</b>: la distancia entre los dos es lo que te quita el calor.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>No cuenta la humedad, que la empeora un poco más.</li><li>La regla de 120 ft por grado se pasa cuando hace mucho calor. Por eso sale aparte, con su error.</li></ul>
+</div><figure><img src="../../img/help/density-altitude.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Altitud de densidad"></figure></div>
+<nav class="turn"><a href="#night-mode"><small>Anterior</small>Modo noche</a><a href="#pressure-altitude"><small>Siguiente</small>Altitud de presión</a></nav>
+</section>
+<section class="tool-help" id="pressure-altitude">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Altitud de presión</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Pressure Altitude</b>. Gratis.</p>
+<p class="what">Lo que marcaría tu altímetro en el campo con 1013. Es la entrada de casi todas las tablas del manual.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="elev:2000,qnh:985" data-say="Con 985 hPa la altitud de presión sube casi 800 ft por encima del campo.">Borrasca</button><button type="button" aria-pressed="false" data-set="elev:2000,qnh:1035" data-say="Con presión alta queda por debajo de la elevación.">Anticiclón</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la elevación y el QNH. Puedes cambiar entre hPa e inHg.</li><li>Lee el número grande: es la altitud de presión.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Regla mental: unos 30 ft por cada hPa de diferencia con 1013.</li></ul>
+</div><figure><img src="../../img/help/pressure-altitude.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Altitud de presión"></figure></div>
+<nav class="turn"><a href="#density-altitude"><small>Anterior</small>Altitud de densidad</a><a href="#wind-components"><small>Siguiente</small>Viento en pista</a></nav>
+</section>
+<section class="tool-help" id="wind-components">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Viento en pista</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Wind Components</b>. Gratis.</p>
+<p class="what">Separa el viento en dos: el que te viene de cara y el que te empuja de lado.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="rwy:320,wd:350,ws:20" data-say="Con 30° te entra cruzada la mitad del viento: 10 de 20 kt.">30° de diferencia</button><button type="button" aria-pressed="false" data-set="rwy:320,wd:50,ws:20" data-say="A 90° todo el viento es cruzado y nada es de cara.">Todo cruzado</button><button type="button" aria-pressed="false" data-set="rwy:320,wd:160,ws:12" data-say="Viento por detrás: toca usar la otra cabecera.">En cola</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la pista y el viento. Si hay rachas, ponlas en <b lang="en">Gust</b>.</li><li>Mira las flechas: verde es de cara, amarilla es de cola y naranja es cruzado.</li><li>Compara el cruzado con el máximo demostrado de tu manual.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El METAR da el viento en grados verdaderos y la torre en magnéticos. Usa la misma referencia para el viento y la pista.</li></ul>
+</div><figure><img src="../../img/help/wind-components.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Viento en pista"></figure></div>
+<nav class="turn"><a href="#pressure-altitude"><small>Anterior</small>Altitud de presión</a><a href="#wind-triangle"><small>Siguiente</small>Triángulo de viento</a></nav>
+</section>
+<section class="tool-help" id="wind-triangle">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Triángulo de viento</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Wind Triangle</b>. Pro</p>
+<p class="what">Quieres seguir una línea en el mapa, pero el viento te empuja. Te da el rumbo que tienes que poner y tu velocidad sobre el suelo.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="course:90,tas:100,wd:0,ws:20" data-say="El viento del norte te tira al sur, así que apuntas unos 12° a la izquierda.">Viento de lado</button><button type="button" aria-pressed="false" data-set="course:90,tas:100,wd:90,ws:20" data-say="No hay deriva, pero pierdes los 20 kt enteros.">Viento de cara</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon el rumbo de la ruta y tu velocidad verdadera (TAS).</li><li>Pon de dónde viene el viento y con qué fuerza.</li><li>Vuela el número grande. Cian es hacia dónde apuntas y amarillo por dónde vas.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Usa la TAS, no lo que marca el anemómetro.</li><li>Si pones la declinación, también te da el rumbo magnético.</li></ul>
+</div><figure><img src="../../img/help/wind-triangle.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Triángulo de viento"></figure></div>
+<nav class="turn"><a href="#wind-components"><small>Anterior</small>Viento en pista</a><a href="#heading"><small>Siguiente</small>Rumbo y derrota</a></nav>
+</section>
+<section class="tool-help" id="heading">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Rumbo y derrota</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Heading &amp; track</b>. Pro</p>
+<p class="what">Todo el camino desde la línea del mapa hasta el número de la brújula: viento, declinación y desvío.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="tt:90,ws:0,vr:-10,dev:0" data-say="10° W se suman: 090 verdaderos son 100 en la brújula.">Solo declinación</button><button type="button" aria-pressed="false" data-set="tt:90,ws:25,wd:20,vr:5,dev:-3" data-say="Primero el viento, luego la declinación y al final el desvío.">Todo junto</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Elige <b lang="en">Track → heading</b> para saber qué poner en la brújula, o <b lang="en">Compass → track</b> para saber por dónde estás yendo.</li><li>Rellena el viento y la TAS.</li><li>La declinación puede salir sola de tu aeródromo o de tu posición, o escribirla tú.</li><li>Lee la fila de arriba de izquierda a derecha: cada casilla suma o resta una cosa.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El este se resta y el oeste se suma cuando vas de verdadero a brújula.</li><li>El desvío está en la tablilla que hay junto a la brújula de tu avión.</li></ul>
+</div><figure><img src="../../img/help/heading.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Rumbo y derrota"></figure></div>
+<nav class="turn"><a href="#wind-triangle"><small>Anterior</small>Triángulo de viento</a><a href="#isa"><small>Siguiente</small>Atmósfera estándar (ISA)</a></nav>
+</section>
+<section class="tool-help" id="isa">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Atmósfera estándar (ISA)</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">ISA Atmosphere</b>. Pro</p>
+<p class="what">El día «de libro» con el que se hacen las tablas, y cuánto se aleja de él el día de hoy.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="alt:5000,oat:5" data-say="A 5.000 ft lo estándar son unos 5 °C: diferencia cero.">Día ISA</button><button type="button" aria-pressed="false" data-set="alt:5000,oat:25" data-say="Aire menos denso: menos sustentación y menos potencia.">ISA +20</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la altitud de presión y la temperatura de fuera.</li><li>El número grande es la diferencia con el día estándar. En el gráfico es la línea amarilla.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>La temperatura estándar baja unos 2 °C cada 1.000 ft hasta los 36.089 ft.</li></ul>
+</div><figure><img src="../../img/help/isa.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Atmósfera estándar (ISA)"></figure></div>
+<nav class="turn"><a href="#heading"><small>Anterior</small>Rumbo y derrota</a><a href="#airspeed"><small>Siguiente</small>TAS, EAS y Mach</a></nav>
+</section>
+<section class="tool-help" id="airspeed">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">TAS, EAS y Mach</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">TAS, EAS &amp; Mach</b>. Pro</p>
+<p class="what">Cuanto más alto vuelas, más engaña el anemómetro. Aquí ves a qué velocidad te mueves de verdad por el aire.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="cas:110,alt:8000,oat:0" data-say="Marca 110 y vas a unos 124 kt.">Avioneta a 8.000 ft</button><button type="button" aria-pressed="false" data-set="cas:200,alt:25000,oat:-35" data-say="Aquí la diferencia ya es de casi 100 kt.">Más arriba</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la velocidad calibrada (CAS), la altitud de presión y la temperatura.</li><li>Compara las barras: la amarilla es tu velocidad verdadera.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El paso de lo que lees (IAS) a CAS está en la tabla de tu manual: cada avión tiene la suya.</li><li>Regla mental: suma un 2 % por cada 1.000 ft.</li></ul>
+</div><figure><img src="../../img/help/airspeed.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: TAS, EAS y Mach"></figure></div>
+<nav class="turn"><a href="#isa"><small>Anterior</small>Atmósfera estándar (ISA)</a><a href="#time-fuel"><small>Siguiente</small>Tiempo y combustible</a></nav>
+</section>
+<section class="tool-help" id="time-fuel">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Tiempo y combustible</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Time &amp; Fuel</b>. Pro</p>
+<p class="what">Cuánto tardas, cuánto gastas y si te queda la reserva entera al llegar.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="gs:75" data-say="El mismo viaje más lento: tardas más y te comes el margen.">Viento de cara</button><button type="button" aria-pressed="false" data-set="d:300,fob:90" data-say="La barra pide más de lo que llevas. Toca repostar antes.">No llega</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la distancia y la velocidad respecto al suelo.</li><li>Pon el consumo, la reserva que quieres guardar y lo que llevas a bordo.</li><li>Mira el depósito: amarillo es el viaje, naranja la reserva y verde lo que sobra.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>No incluye rodaje ni ascenso. Para eso está el plan de combustible.</li></ul>
+</div><figure><img src="../../img/help/time-fuel.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Tiempo y combustible"></figure></div>
+<nav class="turn"><a href="#airspeed"><small>Anterior</small>TAS, EAS y Mach</a><a href="#climb-descent"><small>Siguiente</small>Ascenso y descenso</a></nav>
+</section>
+<section class="tool-help" id="climb-descent">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Ascenso y descenso</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Climb &amp; Descent</b>. Pro</p>
+<p class="what">Cuándo empezar a bajar para llegar cómodo, o dónde estarás cuando acabes de subir.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="m:0,hi:6500,lo:1500,gs:120,ang:3" data-say="5.000 ft a 3° son casi 16 NM. La regla mental dice 15.">Bajada de 3°</button><button type="button" aria-pressed="false" data-set="m:0,hi:6500,lo:1500,gs:140,ang:6" data-say="Con el doble de ángulo necesitas la mitad de distancia y muchos más pies por minuto.">Tarde y con prisa</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Elige <b lang="en">Descent</b> o <b lang="en">Climb</b>.</li><li>Pon las dos altitudes y tu velocidad respecto al suelo.</li><li>En descenso eliges el ángulo; en ascenso, los pies por minuto.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Regla mental para 3°: 3 NM por cada 1.000 ft, y tu velocidad × 5 en pies por minuto.</li></ul>
+</div><figure><img src="../../img/help/climb-descent.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Ascenso y descenso"></figure></div>
+<nav class="turn"><a href="#time-fuel"><small>Anterior</small>Tiempo y combustible</a><a href="#turn"><small>Siguiente</small>Virajes</a></nav>
+</section>
+<section class="tool-help" id="turn">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Virajes</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Turn</b>. Pro</p>
+<p class="what">Lo rápido que giras, el tamaño del círculo y lo que pesas mientras lo haces.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="tas:100,bank:60" data-say="A 60° pesas el doble: 2 g. El avión entra en pérdida a más velocidad.">60° de alabeo</button><button type="button" aria-pressed="false" data-set="tas:200,bank:30" data-say="Mismo alabeo y doble velocidad: el círculo es cuatro veces más grande.">Más rápido</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la TAS y el alabeo.</li><li>Mira <b lang="en">Rate-one bank</b>: es el alabeo que necesitas para virar a 3° por segundo.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Regla mental para el régimen uno: tu velocidad entre 10, más 7.</li></ul>
+</div><figure><img src="../../img/help/turn.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Virajes"></figure></div>
+<nav class="turn"><a href="#climb-descent"><small>Anterior</small>Ascenso y descenso</a><a href="#units"><small>Siguiente</small>Conversor de unidades</a></nav>
+</section>
+<section class="tool-help" id="units">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Conversor de unidades</h2>
+<p class="where">En la app: <b lang="en">Calc</b>, <b lang="en">Units</b>. Gratis.</p>
+<p class="what">Distancia, velocidad, altitud, presión, temperatura, masa, volumen, combustible y tiempo, con las dos escalas enfrentadas.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="c:5,v:100" data-say="Pesan unos 72 kg. Es lo que pones en peso y centrado.">100 L de avgas</button><button type="button" aria-pressed="false" data-set="c:3,v:1013" data-say="1013 hPa son 29,91 inHg. El estándar exacto, 1013,25, son 29,92.">QNH en pulgadas</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Elige arriba qué quieres convertir.</li><li>Mueve el valor y lee la otra escala.</li><li>Toca cualquiera de las unidades de abajo para ponerla en la escala.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Todas las conversiones son exactas menos litros a kilos, que depende de la densidad del combustible. Puedes poner la tuya.</li></ul>
+</div><figure><img src="../../img/help/units.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Conversor de unidades"></figure></div>
+<nav class="turn"><a href="#turn"><small>Anterior</small>Virajes</a><a href="#great-circle"><small>Siguiente</small>Ortodrómica y loxodrómica</a></nav>
+</section>
+<section class="tool-help" id="great-circle">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Ortodrómica y loxodrómica</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">Great circle &amp; rhumb line</b>. Gratis.</p>
+<p class="what">El camino más corto por el globo, y el que mantiene siempre el mismo rumbo.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="to:1" data-say="La ruta corta sube hacia el Ártico. Con rumbo constante son muchas más millas.">Madrid a Tokio</button><button type="button" aria-pressed="false" data-set="to:3" data-say="En trayectos cortos la diferencia casi no existe.">Madrid a Tenerife</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Escribe las coordenadas de los dos puntos. Vale 40 28 20 N, 40°28.33'N o 402820N.</li><li>Compara la línea blanca (la más corta) con la amarilla (rumbo constante).</li><li>Cambia entre <b lang="en">Globe</b> y <b lang="en">Mercator</b> para ver por qué en el mapa plano parece al revés.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>En la ortodrómica el rumbo cambia por el camino: por eso hay uno de salida y otro de llegada.</li></ul>
+</div><figure><img src="../../img/help/great-circle.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Ortodrómica y loxodrómica"></figure></div>
+<nav class="turn"><a href="#units"><small>Anterior</small>Conversor de unidades</a><a href="#route"><small>Siguiente</small>Ruta y waypoints</a></nav>
+</section>
+<section class="tool-help" id="route">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Ruta y waypoints</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">Route &amp; waypoints</b>. Pro</p>
+<p class="what">Hasta 8 puntos, con la distancia, el rumbo y el tiempo de cada tramo.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="gs:75" data-say="Mismas millas, más minutos en cada tramo.">Vas más lento</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Escribe el nombre y las coordenadas de cada punto. Añade más con <b lang="en">Add waypoint</b>.</li><li>Pon tu velocidad respecto al suelo.</li><li>La declinación sale sola del modelo magnético mundial, o la escribes tú.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Aquí no hay cartas ni espacios aéreos: es para planificar y aprender, no para navegar.</li></ul>
+</div><figure><img src="../../img/help/route.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Ruta y waypoints"></figure></div>
+<nav class="turn"><a href="#great-circle"><small>Anterior</small>Ortodrómica y loxodrómica</a><a href="#navlog"><small>Siguiente</small>Navlog</a></nav>
+</section>
+<section class="tool-help" id="navlog">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Navlog</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">Navigation log</b>. Pro</p>
+<p class="what">Tu ruta con viento y combustible: qué rumbo volar en cada tramo y cuánto te queda en cada punto.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="wd:270,ws:40" data-say="El mismo viento ayuda en unos tramos y frena en otros. Compara las GS.">Viento fuerte</button><button type="button" aria-pressed="false" data-set="fob:45" data-say="Llegas, pero gastando parte de la reserva: la pantalla se pone rosa.">Justo de combustible</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Prepara antes los puntos en <b lang="en">Route &amp; waypoints</b>.</li><li>Pon la TAS y el viento.</li><li>Pon el consumo, el combustible de salida y la reserva.</li><li>Lee la tabla tramo a tramo. El color te avisa si te comes la reserva.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El viento es el mismo para toda la ruta.</li></ul>
+</div><figure><img src="../../img/help/navlog.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Navlog"></figure></div>
+<nav class="turn"><a href="#route"><small>Anterior</small>Ruta y waypoints</a><a href="#pnr-etp"><small>Siguiente</small>PNR y ETP</a></nav>
+</section>
+<section class="tool-help" id="pnr-etp">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">PNR y ETP</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">PNR &amp; ETP</b>. Pro</p>
+<p class="what">Dos puntos de tu ruta: desde dónde se tarda lo mismo en seguir que en volver (ETP) y hasta dónde puedes volver con lo que llevas (PNR).</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="w:0" data-say="El ETP está justo en la mitad.">Sin viento</button><button type="button" aria-pressed="false" data-set="w:40" data-say="El ETP se acerca al destino, porque la vuelta sería con el viento a favor.">Mucho viento a la ida</button><button type="button" aria-pressed="false" data-set="e:2" data-say="El PNR queda antes del destino: a partir de ahí ya no hay vuelta.">Poca autonomía</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon la TAS y el viento a la ida.</li><li>Pon la distancia y la autonomía utilizable, con la reserva ya quitada.</li><li>Antes del ETP es más rápido volver. Después, seguir.</li></ol>
+</div><figure><img src="../../img/help/pnr-etp.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: PNR y ETP"></figure></div>
+<nav class="turn"><a href="#navlog"><small>Anterior</small>Navlog</a><a href="#off-course"><small>Siguiente</small>Fuera de ruta e interceptar</a></nav>
+</section>
+<section class="tool-help" id="off-course">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Fuera de ruta e interceptar</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">Off course &amp; intercept</b>. Pro</p>
+<p class="what">Te has desviado. Cuánto tienes que virar para ir directo al destino, o qué rumbo poner para coger un radial.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="m:0,f:60,off:2,go:60" data-say="2 NM en 60 son 2° de error. Con 60 por delante, otros 2° para cerrar: viras 4°.">2 NM en 60</button><button type="button" aria-pressed="false" data-set="m:0,f:30,off:2,go:30" data-say="El mismo desvío en la mitad de distancia es el doble de ángulo.">A mitad de camino</button><button type="button" aria-pressed="false" data-set="m:1,pr:250,de:270,inb:1" data-say="Estás a 20° del radial, así que lo cortas con el doble: 40°.">Coger un radial</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li><b lang="en">1 in 60</b>: pon lo que has volado, lo que te has desviado y lo que te queda.</li><li><b lang="en">Intercept</b>: pon el radial en el que estás y el que quieres.</li><li>Vira lo que dice el número grande.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>La regla de 1 en 60 es aproximada, pero se queda a décimas del valor exacto con desvíos pequeños.</li></ul>
+</div><figure><img src="../../img/help/off-course.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Fuera de ruta e interceptar"></figure></div>
+<nav class="turn"><a href="#pnr-etp"><small>Anterior</small>PNR y ETP</a><a href="#holding"><small>Siguiente</small>Esperas</a></nav>
+</section>
+<section class="tool-help" id="holding">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Esperas</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">Holding pattern</b>. Pro</p>
+<p class="what">Dices por qué radial llegas y en cuál es la espera, y Wingdial dibuja el circuito, te dice la entrada y la vuela delante de ti.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="arrival:110,radial:90,right:1,ws:0" data-say="Llegas por el lado de la espera: viras con el circuito y ya estás dentro.">Directa</button><button type="button" aria-pressed="false" data-set="arrival:245,radial:90,right:1,ws:0" data-say="Sales 30° hacia el lado de la espera y vuelves a coger el acercamiento.">Gota</button><button type="button" aria-pressed="false" data-set="arrival:330,radial:90,right:1,ws:0" data-say="Te alejas en paralelo por el lado contrario y viras hacia la espera.">Paralela</button><button type="button" aria-pressed="false" data-set="arrival:245,radial:90,right:1,wd:180,ws:25" data-say="El circuito se deforma: cambian el rumbo y el tiempo de alejamiento para que el acercamiento dure un minuto.">Con viento</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Pon <b lang="en">Arriving on radial</b>: el radial por el que vienes hacia el fijo.</li><li>Pon <b lang="en">Holding radial</b>: el radial de la espera. Al lado sale el rumbo de acercamiento.</li><li>Elige virajes a izquierda o a derecha. Lo estándar es a derecha.</li><li>Lee la entrada: directa, gota o paralela, y a qué rumbo virar sobre el fijo. También puedes arrastrar los dos radiales con el dedo.</li><li>Abre los ajustes para meter viento, altitud, velocidad o un tramo por DME.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>A menos de 5° del límite entre dos sectores valen las dos entradas, y la app te lo dice.</li><li>Todo es magnético, también el viento. El del METAR es verdadero.</li><li>Hasta 14.000 ft el acercamiento dura 1 minuto. Por encima, minuto y medio.</li><li>La carta publicada y el control mandan siempre.</li></ul>
+</div><figure><img src="../../img/help/holding.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Esperas"></figure></div>
+<nav class="turn"><a href="#off-course"><small>Anterior</small>Fuera de ruta e interceptar</a><a href="#sun"><small>Siguiente</small>Orto y ocaso</a></nav>
+</section>
+<section class="tool-help" id="sun">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Orto y ocaso</h2>
+<p class="where">En la app: <b lang="en">Nav</b>, <b lang="en">Sunrise &amp; sunset</b>. Pro</p>
+<p class="what">A qué hora sale y se pone el sol, y cuándo empieza la noche aeronáutica, donde y cuando quieras.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="lat:37,lon:-5,day:172" data-say="Más de 14 horas de sol en junio.">Verano en el sur de España</button><button type="button" aria-pressed="false" data-set="lat:37,lon:-5,day:355" data-say="En diciembre el día se queda en menos de 10 horas.">Invierno</button><button type="button" aria-pressed="false" data-set="lat:69,lon:19,day:172" data-say="El sol no se pone en todo el día.">Círculo polar</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Escribe la latitud y la longitud, o deja las que vienen.</li><li>Cambia el día con las flechas o toca la fecha.</li><li>Mira la barra: amarillo es de día, rosa es crepúsculo civil y azul oscuro es de noche.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Las horas son UTC. La definición legal de noche cambia según el país.</li></ul>
+</div><figure><img src="../../img/help/sun.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Orto y ocaso"></figure></div>
+<nav class="turn"><a href="#holding"><small>Anterior</small>Esperas</a><a href="#metar-taf"><small>Siguiente</small>METAR y TAF</a></nav>
+</section>
+<section class="tool-help" id="metar-taf">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">METAR y TAF</h2>
+<p class="where">En la app: <b lang="en">Weather</b>, <b lang="en">METAR &amp; TAF</b>. Una parte es gratis y el resto, Pro.</p>
+<p class="what">El parte de un aeródromo traducido y dibujado: viento sobre las pistas, nubes a su altura y la previsión hora a hora.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="m:1,h:7" data-say="A las 19Z hay un TEMPO: a ratos llueve y baja el techo.">Mira el TAF</button><button type="button" aria-pressed="false" data-set="m:1,h:17" data-say="PROB30 no es «no va a pasar»: es casi una de cada tres.">La niebla</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Escribe el código OACI y toca <b lang="en">Get</b>, o pega un METAR en <b lang="en">Paste text</b>.</li><li>Mira el color y la categoría, y debajo las nubes dibujadas a escala.</li><li>En el TAF, toca una hora de la línea de tiempo: arriba sale lo que prevalece y abajo lo peor que puede pasar.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Gratis tienes el METAR de tu aeródromo base. Con Pro, el METAR y el TAF de cualquiera.</li><li>Siempre ves la hora UTC y la antigüedad. Un informe viejo sale marcado.</li></ul>
+</div><figure><img src="../../img/help/metar-taf.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: METAR y TAF"></figure></div>
+<nav class="turn"><a href="#sun"><small>Anterior</small>Orto y ocaso</a><a href="#radar"><small>Siguiente</small>Radar y SIGMET</a></nav>
+</section>
+<section class="tool-help" id="radar">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Radar y SIGMET</h2>
+<p class="where">En la app: <b lang="en">Weather</b>, <b lang="en">Radar &amp; SIGMET</b>. Pro</p>
+<p class="what">Dónde llueve y hacia dónde va, con las zonas de aviso encima del mapa.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="t:-120" data-say="La lluvia estaba al oeste.">Hace dos horas</button><button type="button" aria-pressed="false" data-set="t:0" data-say="Ha cruzado hacia el nordeste. Es lo observado, no una previsión.">Ahora</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Dale al play: ves las dos últimas horas en movimiento.</li><li>Los colores van de azul (débil) a violeta (extrema).</li><li>Toca una zona marcada para leer el peligro, los niveles y hasta cuándo vale.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Hay radar en Europa y en Estados Unidos contiguo. Canarias no entra. Donde el mapa está velado no hay datos, y eso no significa que no llueva.</li><li>Los SIGMET son de todo el mundo. Los AIRMET, solo de Estados Unidos.</li><li>El radar ve lluvia, no nubes, turbulencia ni hielo.</li></ul>
+</div><figure><img src="../../img/5-radar.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Radar y SIGMET"></figure></div>
+<nav class="turn"><a href="#metar-taf"><small>Anterior</small>METAR y TAF</a><a href="#weight-balance"><small>Siguiente</small>Peso y centrado</a></nav>
+</section>
+<section class="tool-help" id="weight-balance">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Peso y centrado</h2>
+<p class="where">En la app: <b lang="en">Perf</b>, <b lang="en">Weight &amp; balance</b>. Pro</p>
+<p class="what">Si tu avión, con esa gente y ese combustible, está dentro de los límites al despegar y también al aterrizar.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="f:75,r:160,fu:95,b:45" data-say="El peso atrás retrasa el centro de gravedad: el punto se va a la derecha.">Dos detrás</button><button type="button" aria-pressed="false" data-set="f:180,r:160,fu:110,b:45" data-say="Dentro de la forma no basta: te pasas del peso máximo.">Demasiado peso</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Crea tu avión con <b lang="en">Add aircraft</b> y copia los datos de su manual y de su hoja de pesada. Solo se hace una vez.</li><li>Pon el peso de cada fila de asientos, el equipaje y el combustible.</li><li>Pon lo que vas a gastar: la línea lleva el punto hasta el aterrizaje.</li><li>El punto tiene que quedar dentro del dibujo. Si se pone rosa, algo se pasa.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Wingdial no trae ningún avión. Los de esta página son inventados.</li><li>Dos aviones del mismo modelo pueden pesar distinto. Usa la hoja del tuyo.</li></ul>
+</div><figure><img src="../../img/help/weight-balance.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Peso y centrado"></figure></div>
+<nav class="turn"><a href="#radar"><small>Anterior</small>Radar y SIGMET</a><a href="#takeoff-landing"><small>Siguiente</small>Despegue y aterrizaje</a></nav>
+</section>
+<section class="tool-help" id="takeoff-landing">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Despegue y aterrizaje</h2>
+<p class="where">En la app: <b lang="en">Perf</b>, <b lang="en">Take-off &amp; landing</b>. Pro</p>
+<p class="what">Cuánta pista necesitas hoy, según la tabla de tu manual, y si cabe en la que tienes.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="pa:4000,oat:38,w:0" data-say="El mismo avión necesita mucha más pista.">Calor y altura</button><button type="button" aria-pressed="false" data-set="g:1" data-say="La hierba frena la carrera y alarga la distancia.">Hierba</button><button type="button" aria-pressed="false" data-set="w:-8" data-say="Pocos nudos por detrás alargan muchísimo el despegue.">Viento en cola</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Copia una vez la tabla de tu manual en el perfil del avión.</li><li>Escribe el aeródromo: la app rellena la temperatura, el viento y la pista que está más de cara.</li><li>Escribe las distancias declaradas del AIP (TORA, TODA y LDA). Sin ellas no hay veredicto.</li><li>Verde: cabe. Ámbar: cabe justo. Rosa: no cabe.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Nunca calcula más allá de tu tabla: si te sales, te avisa en lugar de inventar.</li></ul>
+</div><figure><img src="../../img/help/takeoff-landing.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Despegue y aterrizaje"></figure></div>
+<nav class="turn"><a href="#weight-balance"><small>Anterior</small>Peso y centrado</a><a href="#fuel-plan"><small>Siguiente</small>Plan de combustible</a></nav>
+</section>
+<section class="tool-help" id="fuel-plan">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Plan de combustible</h2>
+<p class="where">En la app: <b lang="en">Perf</b>, <b lang="en">Fuel plan</b>. Pro</p>
+<p class="what">Lo que tienes que cargar, sumado por partes: rodaje, ascenso, crucero, alternativo y reserva.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="al:0" data-say="Mira cuánto combustible va solo para poder irte a otro sitio.">Sin alternativo</button><button type="button" aria-pressed="false" data-set="d:320" data-say="Ya no llega con lo que llevas a bordo.">Ruta larga</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Copia los consumos de tu manual en el perfil del avión.</li><li>Pon la ruta, el alternativo y la reserva.</li><li>Pon lo que llevas a bordo y mira si llega a la línea.</li><li>Toca <b lang="en">Use in W&amp;B</b> y se pasa solo a peso y centrado.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>No añade combustible de contingencia ni extra. Eso lo pones tú.</li></ul>
+</div><figure><img src="../../img/help/fuel-plan.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Plan de combustible"></figure></div>
+<nav class="turn"><a href="#takeoff-landing"><small>Anterior</small>Despegue y aterrizaje</a><a href="#climb"><small>Siguiente</small>Rendimiento en ascenso</a></nav>
+</section>
+<section class="tool-help" id="climb">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Rendimiento en ascenso</h2>
+<p class="where">En la app: <b lang="en">Perf</b>, <b lang="en">Climb performance</b>. Pro</p>
+<p class="what">Cuánto sube hoy tu avión, hasta dónde y en cuántos minutos.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="oat:-10" data-say="El aire frío es más denso: sube mejor y llega antes.">Día frío</button><button type="button" aria-pressed="false" data-set="oat:38" data-say="Menos pies por minuto y más minutos hasta arriba.">Día de mucho calor</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Copia la tabla de régimen de ascenso de tu manual.</li><li>Pon la altitud, la temperatura y hasta dónde quieres subir.</li><li>La línea blanca se cierra al subir. Donde llega a 100 ft/min está el techo de servicio.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Vale para el ascenso de máximo régimen, a plena potencia, como en la tabla del manual.</li></ul>
+</div><figure><img src="../../img/help/climb.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Rendimiento en ascenso"></figure></div>
+<nav class="turn"><a href="#fuel-plan"><small>Anterior</small>Plan de combustible</a><a href="#share-aircraft"><small>Siguiente</small>Compartir un avión</a></nav>
+</section>
+<section class="tool-help" id="share-aircraft">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Compartir un avión</h2>
+<p class="where">Pro</p>
+<p class="what">Copias los datos del manual una vez y se los pasas a quien vuele el mismo avión.</p>
+<div class="demo"></div>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>En <b lang="en">Perf</b>, con tu avión elegido, toca el icono de compartir.</li><li>Enseña el código QR, mándalo por mensaje o como archivo.</li><li>En el otro móvil: <b lang="en">Import from a friend</b>. Se ve lo que trae antes de guardarlo.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Va directo de un móvil a otro, sin pasar por ningún servidor.</li><li>Quien lo recibe debe revisar cada número con el manual y la hoja de pesada de su avión.</li></ul>
+</div><figure><img src="../../img/help/share-aircraft.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Compartir un avión"></figure></div>
+<nav class="turn"><a href="#climb"><small>Anterior</small>Rendimiento en ascenso</a><a href="#flight-computer"><small>Siguiente</small>Computador de vuelo</a></nav>
+</section>
+<section class="tool-help" id="flight-computer">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Computador de vuelo</h2>
+<p class="where">En la app: <b lang="en">Learn</b>, <b lang="en">Flight computer</b>. Gratis.</p>
+<p class="what">El disco de toda la vida, para aprender a usarlo antes de llevarlo al examen.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="gs:90,min:40" data-say="Sobre el 40 lees 60: son 60 NM.">90 kt, 40 min</button><button type="button" aria-pressed="false" data-set="gs:120,min:30" data-say="La mitad de una hora, la mitad de 120: 60 NM.">120 kt, 30 min</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>En <b lang="en">Guided</b> te pone un ejercicio y te corrige paso a paso.</li><li>Gira el disco con el dedo hasta poner el ▲60 bajo tu velocidad.</li><li>Arrastra el cursor cian hasta los minutos y lee fuera la distancia.</li><li>Cambia a <b lang="en">Wind</b> para practicar la cara del viento, y a <b lang="en">Free</b> para trastear.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>La escala no tiene ceros: el 12 vale 1,2, 12 o 120. Calcula antes a ojo por dónde va la cosa.</li></ul>
+</div><figure><img src="../../img/help/flight-computer.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Computador de vuelo"></figure></div>
+<nav class="turn"><a href="#share-aircraft"><small>Anterior</small>Compartir un avión</a><a href="#vor-adf"><small>Siguiente</small>Simulador de VOR y ADF</a></nav>
+</section>
+<section class="tool-help" id="vor-adf">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Simulador de VOR y ADF</h2>
+<p class="where">En la app: <b lang="en">Learn</b>, <b lang="en">VOR &amp; ADF trainer</b>. Pro</p>
+<p class="what">Mueves el avión por el mapa y ves qué hacen las agujas. Después las sigues tú.</p>
+<div class="demo"></div>
+<div class="try" role="group" aria-label="Prueba"><span>Prueba</span><button type="button" aria-pressed="false" data-set="obs:270" data-say="Mismo sitio y OBS al revés: cambia de TO a FROM y la aguja se va al otro lado.">TO o FROM</button><button type="button" aria-pressed="false" data-set="hdg:180" data-say="El CDI ni se entera de tu rumbo. El ADF sí.">Rumbo distinto</button></div>
+<p class="note" role="status"></p>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Arrastra el avión y mira el CDI y el ADF.</li><li>Gira el <b lang="en">OBS</b>: la aguja se centra cuando estás en esa línea.</li><li>En <b lang="en">Guided</b> te pide interceptar un radial o ir a un NDB, y te corrige.</li><li>Toca <b lang="en">Fly</b> y vuela con el rumbo.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El simulador no tiene viento.</li></ul>
+</div><figure><img src="../../img/help/vor-adf.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Simulador de VOR y ADF"></figure></div>
+<nav class="turn"><a href="#flight-computer"><small>Anterior</small>Computador de vuelo</a><a href="#exercises"><small>Siguiente</small>Ejercicios</a></nav>
+</section>
+<section class="tool-help" id="exercises">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Ejercicios</h2>
+<p class="where">En la app: <b lang="en">Learn</b>, <b lang="en">Exercises</b>. Una parte es gratis y el resto, Pro.</p>
+<p class="what">Problemas como los del examen, distintos cada vez y resueltos paso a paso.</p>
+<div class="demo"></div>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Elige un tema o déjalo en <b lang="en">Mixed</b>.</li><li>Escribe tu respuesta y toca <b lang="en">Check</b>.</li><li>Si te atascas, <b lang="en">Show solution</b> enseña el valor exacto, la regla mental y cómo se hace con el computador.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Gratis: tiempo, velocidad y distancia, y combustible. Con Pro, los ocho temas.</li><li>Solo cuenta el primer intento de cada ejercicio.</li></ul>
+</div><figure><img src="../../img/help/exercises.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Ejercicios"></figure></div>
+<nav class="turn"><a href="#vor-adf"><small>Anterior</small>Simulador de VOR y ADF</a><a href="#metar-practice"><small>Siguiente</small>Práctica de METAR y TAF</a></nav>
+</section>
+<section class="tool-help" id="metar-practice">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Práctica de METAR y TAF</h2>
+<p class="where">En la app: <b lang="en">Learn</b>, <b lang="en">METAR &amp; TAF practice</b>. Pro</p>
+<p class="what">Informes inventados de aeropuertos reales, con preguntas en el orden en que se leen.</p>
+<div class="demo"></div>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Elige <b lang="en">METAR</b> o <b lang="en">TAF</b>.</li><li>Contesta. Al responder se marca la parte del informe donde estaba la respuesta.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>El tiempo es inventado. No lo uses para planificar nada.</li></ul>
+</div><figure><img src="../../img/help/metar-practice.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Práctica de METAR y TAF"></figure></div>
+<nav class="turn"><a href="#exercises"><small>Anterior</small>Ejercicios</a><a href="#glossary"><small>Siguiente</small>Glosario</a></nav>
+</section>
+<section class="tool-help" id="glossary">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Glosario</h2>
+<p class="where">En la app: <b lang="en">Learn</b>, <b lang="en">Glossary</b>. Gratis.</p>
+<p class="what">Más de 100 términos y siglas, explicados en dos frases.</p>
+<div class="demo"></div>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Busca por la sigla, por el nombre o por cualquier palabra.</li><li>Filtra por tema con los botones de arriba.</li><li>Toca <b lang="en">Open the tool</b> para ir a la herramienta que lo usa.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Las definiciones están en inglés, como el resto de la app.</li></ul>
+</div><figure><img src="../../img/help/glossary.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Glosario"></figure></div>
+<nav class="turn"><a href="#metar-practice"><small>Anterior</small>Práctica de METAR y TAF</a><a href="#progress"><small>Siguiente</small>Progreso</a></nav>
+</section>
+<section class="tool-help" id="progress">
+<p class="back"><a href="#all">Todas las funciones</a></p>
+<h2 tabindex="-1">Progreso</h2>
+<p class="where">En la app: <b lang="en">Learn</b>, <b lang="en">Progress</b>. Pro</p>
+<p class="what">Qué temas dominas y cuáles tienes flojos.</p>
+<div class="demo"></div>
+<div class="use"><div>
+<h3>Cómo se usa</h3><ol><li>Practica: cada primera respuesta cuenta sola.</li><li>Mira el calendario de 12 semanas y tu racha de días.</li><li>Toca <b lang="en">Practise</b> junto al tema más flojo.</li></ol>
+<h3>Ten en cuenta</h3><ul><li>Se guarda solo en tu móvil. Si lo borras, no se puede recuperar.</li></ul>
+</div><figure><img src="../../img/help/progress.jpg" width="618" height="1200" loading="lazy" decoding="async" alt="Pantalla de Wingdial: Progreso"></figure></div>
+<nav class="turn"><a href="#glossary"><small>Anterior</small>Glosario</a></nav>
+</section>
+
+  </div>
+</main>
+<footer><div class="wrap">
+  <p>Wingdial es solo para formación. No es apta para uso operacional y no sustituye al manual de vuelo (AFM/POH), a las publicaciones aeronáuticas oficiales, a la información meteorológica oficial ni a equipos certificados.</p>
+  <p>Las demos de esta página están simplificadas y usan aviones y tiempo inventados. La app está en inglés: los nombres en negrita son los que verás en ella.</p>
+  <p>Datos meteorológicos: NOAA/NWS Aviation Weather Center, radar de NOAA/NWS y EUMETNET OPERA (CC BY 4.0). Wingdial no está afiliada a estas organizaciones ni respaldada por ellas. Google Play es una marca de Google LLC.</p>
+  <div class="links"><a href="../">Portada</a><a href="../../privacy/#es">Política de privacidad</a><span>Maramsoft, 2026</span></div>
+</div></footer>
+<script src="../../land.js" defer></script>
+<script src="../../calc.js" defer></script>
+<script src="../../help.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c7003243b8e44f0288f14590f3c1af9c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
